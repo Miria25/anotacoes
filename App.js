@@ -1,15 +1,20 @@
 import React, { useState, useEffect } from "react";
-import {
-  View,
-  Text,
-  TextInput,
-  FlatList,
-  TouchableOpacity,
-  StyleSheet,
-  Animated,
-  Platform,
-} from "react-native";
+import { View, Text, TextInput, FlatList, TouchableOpacity, StyleSheet, Animated,Platform, } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import * as SQLite from "expo-sqlite";
+
+const db = SQLite.openDatabase("notes.db");
+
+export default function Index() {
+  useEffect(() => {
+    //cria a tabela caso não exista
+    db.transaction((tx) => {
+      tx.executeSql(
+        "create table if not exists notes (id integer primary key autoincremnet, title text not null, note text, data text);"
+      );
+    });
+  }, []);
+}
 
 const ANOTACOES_KEY = "anotacoes_do_app";
 
